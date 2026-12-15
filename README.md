@@ -37,11 +37,11 @@ Package availability is listed on each release page. Android tablets and iPad su
 - Move stars directly in the scene and adjust size, depth, position, rotation and swing.
 - Save and reopen projects; export PNG images, GIF animations and video (MP4 or WebM depending on platform codec support).
 
-## Application previews
+## Application screenshot
 
-<img src="images/studio-concept.webp" alt="Illustrative Stellora design studio concept" width="100%">
+<img src="images/stellora-4.7.4-screenshot.webp" alt="Actual Stellora 4.7.4 application in Classic 2D mode" width="100%">
 
-*Design concept illustration, not a screenshot of the released interface. Actual controls and rendering differ.*
+*Actual Stellora v4.7.4 screenshot on Ubuntu, showing the Classic 2D view, Kerala veranda background, star gallery and design inspector.*
 
 <details>
 <summary>About dialog — earlier application screenshot</summary>
@@ -52,7 +52,7 @@ Package availability is listed on each release page. Android tablets and iPad su
 
 ## Christmas star gallery
 
-Explore different colour palettes and festive environments. These illustrative classic-style previews are recreated from bundled sample project settings and background assets; they are not direct application exports.
+Explore different colour palettes and festive environments. The gallery below shows the supplied Stellora star design previews in three festive settings.
 
 | Rainbow window | Tropical garden |
 |---|---|
