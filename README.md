@@ -22,7 +22,7 @@ Choose the installer matching your operating system and processor from the relea
 | macOS | Intel | x64 DMG |
 | Ubuntu / Linux | x64 | DEB / AppImage |
 
-Package availability is listed on each release page. Android tablets and iPad support are planned, not currently available.
+Package availability is listed on each release page. **macOS users:** the v4.7.4 installers are not Developer ID signed or Apple notarized. See the [macOS installation instructions](#macos-installation--unsigned-release) below before installing. Android tablets and iPad support are planned, not currently available.
 
 ## Explore the studio
 
@@ -69,9 +69,53 @@ Experiment with miniature stars and short hanging cords against an indoor Christ
 
 **Windows:** Download the appropriate EXE or MSI and run the installer. Windows ARM64 support is experimental.
 
-**macOS:** Download the DMG matching your Mac processor, open it and drag Stellora into Applications. Unsigned or unnotarized builds may be restricted by Gatekeeper.
+### macOS installation — unsigned release
 
-**Ubuntu / Linux:** Install the DEB using your package manager or run the AppImage after granting execute permission:
+> **Important:** Stellora v4.7.4 for Apple Silicon and Intel Macs is not signed with an Apple Developer ID certificate or notarized by Apple. macOS Gatekeeper may block the application, including displaying “Stellora is damaged and can’t be opened. You should move it to the Trash.” This message alone does not establish whether the download is corrupted.
+
+1. Download the appropriate DMG from the [official Stellora releases](https://github.com/SubramoniamAB/Stellora/releases/latest): ARM64 for Apple Silicon (M-series), or x64 for Intel Macs.
+2. Download the release's `SHA256SUMS` file. In Terminal, calculate the downloaded DMG's checksum:
+
+   ```sh
+   shasum -a 256 ~/Downloads/filename.dmg
+   ```
+
+   Replace `filename.dmg` with the actual installer filename. Compare the result with the corresponding entry in `SHA256SUMS`. If it differs, or you cannot establish the download's integrity, stop and report the issue.
+3. Open the DMG and drag Stellora into the Applications folder. Attempt to launch it normally.
+4. If macOS blocks the app, check **System Settings → Privacy & Security** for an **Open Anyway** option for Stellora. Use it only if you trust the verified download. This option may not be available for every Gatekeeper error.
+
+#### Alternative for the “damaged” message
+
+If the normal approval option is unavailable, close the warning without moving Stellora to Trash. Open Terminal and inspect the installed application:
+
+```sh
+codesign --verify --deep --strict --verbose=2 /Applications/Stellora.app
+spctl --assess --type execute --verbose=4 /Applications/Stellora.app
+xattr -l /Applications/Stellora.app
+```
+
+Gatekeeper may reject an otherwise intact ad-hoc-signed application because it lacks Developer ID signing and notarization. If signature verification fails, stop and report the output; do not assume the error is harmless.
+
+If the checksum matches, signature verification succeeds, and you trust the official release, you may choose to remove the quarantine attribute from **Stellora only**:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Stellora.app
+open /Applications/Stellora.app
+```
+
+This is an optional security bypass for this application, not a signing or notarization fix. Do not disable Gatekeeper globally. If Stellora still fails to launch, report the issue via [GitHub Issues](https://github.com/SubramoniamAB/Stellora/issues). Do not attempt to bypass malware warnings or organizational security policies.
+
+To check the executable architecture if needed:
+
+```sh
+file /Applications/Stellora.app/Contents/MacOS/stellora
+```
+
+Apple Silicon builds should report `arm64`; Intel builds should report `x86_64`. Developer ID signing and Apple notarization are planned for a future release. The workaround is not guaranteed to resolve every launch failure.
+
+### Ubuntu / Linux
+
+Install the DEB using your package manager or run the AppImage after granting execute permission:
 
 ```sh
 sudo apt install ./filename.deb
@@ -80,7 +124,7 @@ chmod +x ./filename.AppImage
 ./filename.AppImage
 ```
 
-Replace `filename` with the actual downloaded installer name. Linux compatibility depends on distribution and system libraries. If your platform blocks installation, report the issue rather than disabling security protections.
+Replace `filename` with the actual downloaded installer name. Linux compatibility depends on distribution and system libraries. If your platform blocks installation, report the issue rather than disabling system-wide security protections.
 
 ### Verify your download
 
