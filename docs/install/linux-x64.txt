@@ -1,0 +1,86 @@
+STELLORA 5.0.0 — MOTION & DESKTOP EDITION
+Linux x64 (Ubuntu and compatible desktop distributions)
+Developed by Subramoniam AB
+
+BEFORE UPGRADING
+1. Save/export your .stellorastar and .stellorascene files and back up any
+   projects kept inside the old application directory.
+2. Close every running Stellora window. Right-click the old Stellora 5 icon in
+   the dock and choose Remove from Favorites / Unpin.
+3. These instructions remove the program, not your user profile, personal
+   gallery or saved documents. Do not delete ~/.config/Stellora 5 (or any
+   other Stellora data directory). Keep 4.7.x installations separately.
+
+REMOVE AN EXISTING STELLORA 5 SYSTEM INSTALLATION
+If the currently installed edition includes the uninstall script, run:
+    sudo /opt/stellora5/uninstall-system.sh
+
+For the older Motion/Enhanced edition, which did not include that script:
+    ls -ld /opt/stellora5
+    sudo rm -rf -- /opt/stellora5
+    sudo rm -f /usr/local/share/applications/stellora5.desktop
+
+Only run the removal command if /opt/stellora5 is the old Stellora 5
+application directory. If unsure, inspect it first or move it to a backup
+directory instead. This removes the application folder and any files inside it.
+
+Remove stale per-user shortcut entries before installing the new system app:
+    data="${XDG_DATA_HOME:-$HOME/.local/share}"
+    rm -f "$data/applications/stellora5.desktop"
+    rm -f "$data/applications/in.bhamios.stellora.v5.desktop"
+
+If your previous version was run from an extracted portable folder only,
+there is no package manager uninstall. After saving projects elsewhere,
+delete ONLY the old extracted folder you actually used. For example:
+    rm -rf -- "$HOME/Applications/Stellora5-Motion"
+or
+    rm -rf -- "$HOME/Applications/Stellora5"
+Do not remove folders containing personal projects or unrelated software.
+
+INSTALL THE NEW RELEASE (RECOMMENDED FOR UBUNTU / T480)
+Download the Linux archive and SHA256SUMS-Stellora-5-Desktop.txt from the
+official release page:
+    https://github.com/SubramoniamAB/Stellora/releases
+
+In your normal user account:
+    cd ~/Downloads
+    sha256sum Stellora-5-Desktop-Linux-x64-portable.tar.gz
+
+Compare the exact SHA-256 with the published checksum file before continuing.
+Extract into a new, empty directory (use a different name if it already exists):
+    mkdir -p ~/Applications/Stellora5-Desktop
+    tar -xzf Stellora-5-Desktop-Linux-x64-portable.tar.gz -C ~/Applications/Stellora5-Desktop
+    cd ~/Applications/Stellora5-Desktop
+    sudo ./install-system.sh
+
+Launch:
+    /opt/stellora5/stellora
+
+The installer sets up a root-owned /opt/stellora5 directory, Chromium's root
+SUID sandbox helper (4755), an application-menu entry, transparent icons in
+the hicolor icon theme, and matching X11/Wayland app identity. Never run
+Stellora itself as root. Never disable Chromium sandbox security.
+
+PIN THE NEW ICON
+Open Applications, search for Stellora 5, launch the new entry, right-click
+its running icon and choose Add to Favorites / Pin. Old pins refer to the
+previous launcher identity and need to be removed. If GNOME still displays
+the old icon after repinning, log out and back in. Do not reset all favorites.
+
+PORTABLE ALTERNATIVE
+If your distribution permits the normal Chromium user-namespace sandbox,
+launch ./stellora from the extracted folder, and optionally run
+./install-desktop-shortcut.sh to register a per-user launcher. If Chromium
+requires a root-owned sandbox helper, choose the system install above.
+Do not overwrite a running installation or move an installed portable
+folder without refreshing its shortcut.
+
+To remove the new system installation later, close the app and run:
+    sudo /opt/stellora5/uninstall-system.sh
+Then remove the old pin and per-user shortcut entries as described above.
+To remove a portable installation, delete its own folder after backup and
+remove its shortcut. Personal settings are intentionally not purged.
+
+No Node.js, Rust or separate browser is needed. Use a graphical desktop
+and a working WebGL-capable graphics driver. The app's Help button and
+F1 provide the full offline guide.

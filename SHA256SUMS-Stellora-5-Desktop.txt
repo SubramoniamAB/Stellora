@@ -1,0 +1,5 @@
+a0453b729a4470aeac4e1c06c5aa73faa2b1ad6465e89e5a39d588ba6abf44b9  Stellora-5-Desktop-Linux-x64-portable.tar.gz
+9b241636c9ecce39b04582c89c46bc77c2728c4338a801e4bb419f14b0003eeb  Stellora-5-Desktop-Windows-ARM64-portable.zip
+925d93b069aee374dd2f15595ce8349d2c4bdc4b249b934756384a94f5f3dc3d  Stellora-5-Desktop-Windows-x64-portable.zip
+f2ccdab9009ab47294c7c967e1f21de20cfca6c4d75d4a4ed3690b8f8b237ec1  Stellora-5-Desktop-macOS-AppleSilicon-portable.zip
+64806ee22ff65d48f195ca704f6ad6a58b11111c6638d666a542e60a87f2cb40  Stellora-5-Desktop-macOS-Intel-portable.zip

@@ -1,0 +1,49 @@
+STELLORA 5.0.0 — MOTION & DESKTOP EDITION
+macOS Intel (macOS 13.0 or later, based on the bundled Electron runtime)
+Developed by Subramoniam AB
+
+BEFORE UPGRADING
+Save/export .stellorastar and .stellorascene files, close Stellora with Cmd+Q,
+and remove its old Dock item (Options > Remove from Dock). Do not delete
+your Library/Application Support settings or any saved projects.
+
+UNINSTALL THE EXISTING VERSION
+In Finder, move the old /Applications/Stellora.app to Trash. If it was
+installed in ~/Applications, remove that copy instead. Terminal alternative:
+    mv /Applications/Stellora.app "$HOME/.Trash/Stellora-previous-$(date +%Y%m%d-%H%M%S).app"
+If it is in a different directory, use that exact app bundle. If permission
+is denied, use Finder and authorize the move when asked. The program is
+portable and deleting its app bundle does not purge its settings.
+
+INSTALL
+1. Download Stellora-5-Desktop-macOS-Intel-portable.zip and SHA256SUMS-Stellora-5-Desktop.txt from:
+   https://github.com/SubramoniamAB/Stellora/releases
+2. Open Terminal and verify the archive:
+    cd ~/Downloads
+    shasum -a 256 Stellora-5-Desktop-macOS-Intel-portable.zip
+   Compare the value with the published SHA-256 before continuing.
+3. Use macOS Archive Utility to extract Stellora.app, preserving its
+   framework symlinks. Do not open or move individual files inside the
+   bundle. Move the whole Stellora.app to /Applications using Finder.
+4. When troubleshooting, verify the installed bundle:
+    codesign --verify --deep --strict --verbose=2 /Applications/Stellora.app
+5. Open the app:
+    open /Applications/Stellora.app
+
+IMPORTANT: MACOS SIGNING / GATEKEEPER
+These cloud-built bundles are ad-hoc signed, NOT signed using an Apple
+Developer ID certificate and NOT notarized. They can trigger Gatekeeper.
+If signature verification succeeds, you personally trust the official
+download, and macOS offers System Settings > Privacy & Security > Open
+Anyway, you may choose that per-app approval. If macOS reports it as
+damaged, the checksum or verification fails, or there is no allowed
+per-app approval, stop and contact the developer. Do not remove quarantine
+globally or disable Gatekeeper. A properly notarized release is needed
+for frictionless installation.
+
+Once Stellora opens, right-click its running Dock icon and choose
+Options > Keep in Dock. If the old icon persists, remove it first,
+then pin the current app.
+
+No separate Chrome, Node.js or Rust is needed. Click Help or press F1 for
+the complete offline guide.

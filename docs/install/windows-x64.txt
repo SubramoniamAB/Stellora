@@ -1,0 +1,59 @@
+STELLORA 5.0.0 — MOTION & DESKTOP EDITION
+Windows x64 (Intel / AMD)
+Developed by Subramoniam AB
+
+BEFORE UPGRADING
+Save/export your .stellorastar and .stellorascene files; back up any
+projects kept inside the old extracted application folder. Close Stellora
+and unpin the old taskbar icon. Do not remove user profile or personal
+gallery data under AppData. Earlier portable versions are not MSI
+installations and may not appear in Installed apps.
+
+UNINSTALL THE EXISTING VERSION
+Delete the previous extracted folder using File Explorer (after backup).
+If installed in the example folder below, the equivalent PowerShell commands
+are:
+    $old = "$env:LOCALAPPDATA\Programs\Stellora5"
+    if (Test-Path -LiteralPath "$old\Stellora.exe") {
+        Remove-Item -LiteralPath $old -Recurse -Force
+    }
+Use only the actual old application folder. These commands remove everything
+inside that directory. If the old folder differs, inspect and use its real path.
+Remove an older Start menu shortcut created by the installation example:
+    Remove-Item -LiteralPath "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Stellora 5.lnk" -ErrorAction SilentlyContinue
+For a previously installed MSI or other installer-based edition, use
+Settings > Apps > Installed apps > Uninstall instead.
+
+INSTALL
+1. Download Stellora-5-Desktop-Windows-x64-portable.zip and SHA256SUMS-Stellora-5-Desktop.txt from:
+   https://github.com/SubramoniamAB/Stellora/releases
+2. Check the SHA-256 in PowerShell and compare it with the published value:
+    cd "$env:USERPROFILE\Downloads"
+    Get-FileHash -Algorithm SHA256 -LiteralPath ".\Stellora-5-Desktop-Windows-x64-portable.zip"
+3. Extract ALL files to a new empty folder. This example installs for
+   your user account; change the path if desired:
+    $dest = "$env:LOCALAPPDATA\Programs\Stellora5"
+    if (Test-Path $dest) { throw "Choose a fresh directory or remove old installation first" }
+    Expand-Archive -LiteralPath ".\Stellora-5-Desktop-Windows-x64-portable.zip" -DestinationPath $dest
+4. Start:
+    & "$dest\Stellora.exe"
+5. Keep all DLLs, resources and runtime files together. Do not copy the EXE
+   alone. Windows packages have an embedded Stellora icon, but are not
+   Authenticode-signed. Only open verified downloads from a trusted source;
+   follow Windows security policy. If Windows identifies a modified file,
+   stop and download it again.
+
+OPTIONAL START MENU SHORTCUT
+Run the following from PowerShell after installation:
+    $dest = "$env:LOCALAPPDATA\Programs\Stellora5"
+    $shell = New-Object -ComObject WScript.Shell
+    $s = $shell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Stellora 5.lnk")
+    $s.TargetPath = "$dest\Stellora.exe"
+    $s.WorkingDirectory = $dest
+    $s.IconLocation = "$dest\Stellora.exe,0"
+    $s.Save()
+Launch from Start, then pin the new icon. If the old pinned icon is stale,
+unpin and pin the new entry. Remove the shortcut when uninstalling.
+
+No separate Chrome, Node.js or Rust is needed. Click Help or press F1 for
+the complete offline user guide.
